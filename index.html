@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Nirvana & Ragil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --maroon: #580000;
+            --cream: #FFFDD0;
+            --glass: rgba(0, 0, 0, 0.7);
+            --border-glass: rgba(212, 175, 55, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #1a0000; color: var(--cream); overflow-x: hidden; }
+
+        /* Background Utama */
+        .bg-fixed {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('bg.png');
+            background-size: cover; background-position: center; z-index: -1;
+        }
+
+        /* Floating Music Button */
+        #music-control {
+            position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px;
+            background: var(--gold); border-radius: 50%; display: none;
+            justify-content: center; align-items: center; color: var(--maroon);
+            cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        /* COVER SECTION */
+        #cover {
+            height: 100vh; width: 100%; position: fixed; z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            background: 
+                radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%),
+                linear-gradient(to top, rgba(26, 0, 0, 1) 0%, rgba(0,0,0,0) 50%),
+                url('bg.png'); /* GANTI DENGAN FOTO PRIBADI */
+            background-size: cover; background-position: center;
+            transition: 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .cover-content {
+            text-align: center; padding: 40px 25px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            max-width: 85%; width: 420px;
+        }
+
+        .cover-content p { font-size: 0.8rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); }
+        .cover-content h1.names { font-family: 'Great Vibes', cursive; font-size: 3.8rem; margin: 15px 0; color: var(--gold); }
+
+        /* MAIN CONTENT */
+        #main-content { display: none; padding: 20px; }
+        .section {
+            padding: 60px 20px; max-width: 900px; margin: 40px auto;
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass); border-radius: 30px; text-align: center;
+        }
+        h2 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold); margin-bottom: 25px; }
+        
+        .couple-img { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; margin-bottom: 15px; }
+
+        /* GALLERY 5 FOTO */
+        .gallery-container { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 180px); gap: 12px; margin-top: 30px; }
+        .gallery-item { position: relative; overflow: hidden; border: 1px solid var(--gold); border-radius: 12px; }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* KADO DIGITAL - 2 REKENING */
+        .account-card { background: #fff; color: #333; padding: 20px; border-radius: 15px; margin: 15px auto; max-width: 350px; border-left: 8px solid var(--gold); }
+        .account-card p { margin: 2px 0; }
+        .btn-copy { background: var(--maroon); color: var(--gold); border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 0.75rem; margin-top: 8px; }
+
+        .btn-action { background: var(--gold); color: var(--maroon); padding: 14px 35px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; margin-top: 20px; }
+        
+        @media (max-width: 768px) {
+            .gallery-container { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+            .gallery-item.large { grid-column: span 2; height: 220px; }
+        }
+
+	/* Styles Baru */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-control { 
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--gold); 
+            background: rgba(255,255,255,0.1); color: #fff; outline: none;
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.5); }
+        
+        .wish-box { 
+            max-height: 300px; overflow-y: auto; background: rgba(0,0,0,0.3); 
+            padding: 15px; border-radius: 15px; margin-top: 20px; text-align: left;
+        }
+        .wish-item { border-bottom: 1px solid var(--border-glass); padding: 10px 0; }
+        .wish-name { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+        .wish-text { font-size: 0.85rem; opacity: 0.9; }
+
+        .map-container { 
+            width: 100%; height: 250px; border-radius: 15px; 
+            border: 2px solid var(--gold); overflow: hidden; margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+
+    <audio id="background-music" loop preload="auto">
+        <source src="music.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-compact-disc fa-spin"></i>
+    </div>
+
+    <div id="cover">
+        <div class="cover-content" data-aos="zoom-in">
+            <p>The Wedding of</p>
+            <h1 class="names">Nirvana & Ragil</h1>
+            <div style="width: 40px; height: 1px; background: var(--gold); margin: 20px auto;"></div>
+            <p style="font-size: 0.7rem; letter-spacing: 2px;">Kepada Yth:</p>
+            <h3 style="margin: 10px 0; color: #fff;">Tamu Undangan</h3>
+            <button class="btn-action" onclick="openInvitation()">
+                <i class="fas fa-envelope-open" style="margin-right: 10px;"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <section class="section" data-aos="fade-up">
+            <h2>Kedua Mempelai</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 20px;">
+                <div data-aos="fade-right">
+                    <img src="vantek.jpeg" class="couple-img" alt="Agam">
+                    <h3>Nirvana Kyut</h3>
+                    <p style="font-size: 0.9rem;">Putra dari Bp. Ahmad & Ibu Siti</p>
+                </div>
+                <div data-aos="fade-left">
+                    <img src="ragil.jpg" class="couple-img" alt="Dara">
+                    <h3>Ragil Imoetzz</h3>
+                    <p style="font-size: 0.9rem;">Putri dari Bp. Teuku Usman & Ibu Cut Meutia</p>
+                </div>
+            </div>
+        </section>
+	
+	<section class="section" data-aos="fade-up"> 
+            <div style="font-style: italic; line-height: 1.8;">
+                <p style="font-size: 1.2rem; font-family: serif; margin-bottom: 15px;">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+                <p style="font-size: 0.85rem;">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+                <p style="font-weight: bold; margin-top: 10px;">(QS. Ar-Rum: 21)</p>
+            </div>
+        </section>
+
+        <section class="section" data-aos="fade-up">
+            <h2>Momen Bahagia</h2>
+            <div class="gallery-container">
+                <div class="gallery-item large"><img src="bersama.png" alt="1"></div>
+                <div class="gallery-item"><img src="awal bertemu.png" alt="2"></div>
+                <div class="gallery-item"><img src="tertawa.png" alt="3"></div>
+                <div class="gallery-item"><img src="mesra.png" alt="4"></div>
+                <div class="gallery-item"><img src="bg.png" alt="5"></div>
+            </div>
+        </section>
+
+        <section class="section" data-aos="fade-up">
+            <h3 style="color: var(--gold); font-size: 1.5rem;">Menghitung Hari</h3>
+            <div style="display:flex; justify-content:center; gap:15px; margin:20px 0;">
+                <div style="background:var(--maroon); padding:10px; border-radius:10px; min-width:60px;"><span id="days" style="display:block; font-size:1.5rem; font-weight:bold;">00</span>Hari</div>
+                <div style="background:var(--maroon); padding:10px; border-radius:10px; min-width:60px;"><span id="hours" style="display:block; font-size:1.5rem; font-weight:bold;">00</span>Jam</div>
+                <div style="background:var(--maroon); padding:10px; border-radius:10px; min-width:60px;"><span id="minutes" style="display:block; font-size:1.5rem; font-weight:bold;">00</span>Min</div>
+                <div style="background:var(--maroon); padding:10px; border-radius:10px; min-width:60px;"><span id="seconds" style="display:block; font-size:1.5rem; font-weight:bold;">00</span>Det</div>
+            </div>
+            <p>Sabtu, 12 Desember 2026</p>
+        </section>
+
+	<section class="section" data-aos="fade-up">
+            <h2>Lokasi Acara</h2>
+            <p><strong>Gedung Pertemuan Serbaguna</strong></p>
+            <p style="font-size: 0.9rem;">Jl. Melati No. 123, Jakarta Selatan, DKI Jakarta</p>
+            
+            <div class="map-container">
+                <!-- GANTI LINK SRC DI BAWAH DENGAN EMBED MAP LOKASI KAMU -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273763864079!2d106.8245840742116!3d-6.227591660989932!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e4948f2f45%3A0x6d98e7223e7b4122!2sSouth%20Quarter!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <a href="https://maps.app.goo.gl/xxxxx" target="_blank" class="btn-action">
+                <i class="fas fa-map-marker-alt"></i> Buka Google Maps
+            </a>
+        </section>
+
+        <section class="section" data-aos="fade-up">
+            <h2>Kado Digital</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">Doa restu Anda adalah karunia terindah. Namun jika ingin memberi tanda kasih, dapat melalui:</p>
+            
+            <div class="account-card">
+                <p><strong>Bank BSI</strong></p>
+                <p id="rek1">1234567890</p>
+                <p>a.n Agam Pratama</p>
+                <button class="btn-copy" onclick="copyRek('rek1')">Salin Rekening</button>
+            </div>
+
+            <div class="account-card">
+                <p><strong>Bank Mandiri</strong></p>
+                <p id="rek2">9876543210</p>
+                <p>a.n Cut Dara Keumala</p>
+                <button class="btn-copy" onclick="copyRek('rek2')">Salin Rekening</button>
+            </div>
+        </section>
+
+	<section class="section" data-aos="fade-up">
+            <h2>Ucapan & Doa</h2>
+            <p style="font-size: 0.85rem; margin-bottom: 20px;">Berikan doa restu Anda untuk kedua mempelai</p>
+            
+            <form id="wish-form" style="max-width: 400px; margin: auto;">
+                <div class="form-group">
+                    <input type="text" id="guest-name" class="form-control" placeholder="Nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="guest-wish" class="form-control" rows="3" placeholder="Tulis ucapan & doa..." required></textarea>
+                </div>
+                <button type="submit" class="btn-action" style="width: 100%; margin-top: 10px;">Kirim Ucapan</button>
+            </form>
+
+            <div class="wish-box" id="wish-display">
+                <div class="wish-item">
+                    <p class="wish-name">Someone</p>
+                    <p class="wish-text">Selamat menempuh hidup baru Nirvana & Ragil! 🎉</p>
+                </div>
+                <!-- Ucapan baru akan muncul di sini -->
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 40px; opacity: 0.6; font-size: 0.8rem;">
+            © 2026 Agam & Dara Wedding
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const music = document.getElementById('background-music');
+        const musicIcon = document.getElementById('music-icon');
+        const musicBtn = document.getElementById('music-control');
+
+        function openInvitation() {
+            document.getElementById('cover').style.transform = 'translateY(-100%)';
+            document.getElementById('main-content').style.display = 'block';
+            music.play();
+            musicBtn.style.display = 'flex';
+            setTimeout(() => { AOS.refresh(); }, 100);
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicIcon.classList.add('fa-spin');
+            } else {
+                music.pause();
+                musicIcon.classList.remove('fa-spin');
+            }
+        }
+
+        function copyRek(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => alert('Nomor rekening disalin!'));
+        }
+
+        const weddingDate = new Date("Dec 12, 2026 08:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+
+	// Fitur Form Ucapan Sederhana
+        document.getElementById('wish-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value;
+            const wish = document.getElementById('guest-wish').value;
+            const display = document.getElementById('wish-display');
+
+            const newItem = document.createElement('div');
+            newItem.className = 'wish-item';
+            newItem.innerHTML = `<p class="wish-name">${name}</p><p class="wish-text">${wish}</p>`;
+            
+            display.prepend(newItem);
+            
+            // Reset form
+            this.reset();
+            alert('Terima kasih atas ucapannya!');
+        });
+
+    </script>
+</body>
+</html>
